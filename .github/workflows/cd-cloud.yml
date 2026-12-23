@@ -6,13 +6,19 @@ on:
       - analytics
       - cloud
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build, push, and deploy
+    if: github.repository == 'umami-software/umami'
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v3
+        with:
+          persist-credentials: false
 
       - name: Generate random hash
         id: random_hash
