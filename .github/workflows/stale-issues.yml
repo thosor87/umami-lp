@@ -5,6 +5,7 @@ on:
 
 jobs:
   stale:
+    if: github.repository == 'umami-software/umami'
     runs-on: ubuntu-latest
     permissions:
       issues: write
